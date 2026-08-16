@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网络安全认知大闯关 🕵️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    padding: 20px 12px 60px;
+    color: #eee;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  /* 头部 */
+  .hero {
+    text-align: center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 30px 20px 24px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .hero h1 { font-size: 26px; letter-spacing: 1px; }
+  .hero h1 .lock { display:inline-block; animation: swing 2.5s infinite; }
+  @keyframes swing { 0%,100%{transform:rotate(0)} 50%{transform:rotate(18deg)} }
+  .hero .sub { margin-top: 10px; color: #9fd8cb; font-size: 14px; }
+  .hero .mascot { font-size: 52px; margin-top: 8px; }
+  .hero .notice {
+    margin-top: 14px; display: inline-block;
+    background: #ffd54d; color: #333; font-weight: bold;
+    padding: 8px 18px; border-radius: 999px; font-size: 14px;
+    box-shadow: 0 4px 12px rgba(255,213,77,0.35);
+  }
+
+  /* 答题卡 */
+  .card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    transition: border-color .2s;
+  }
+  .card .q { font-size: 16px; font-weight: bold; line-height: 1.6; margin-bottom: 12px; }
+  .card .q .num { color: #7fd8c4; margin-right: 4px; }
+  .opt {
+    display: block; width: 100%; text-align: left;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #ddd; border-radius: 10px;
+    padding: 11px 14px; margin-bottom: 8px;
+    font-size: 14.5px; line-height: 1.5;
+    cursor: pointer; transition: all .15s;
+    font-family: inherit;
+  }
+  .opt:hover { background: rgba(127,216,196,0.15); border-color: #7fd8c4; }
+  .opt.sel { background: rgba(127,216,196,0.28); border-color: #7fd8c4; color: #fff; font-weight: bold; }
+  .opt .tag { display: inline-block; margin-right: 8px; color: #7fd8c4; font-weight: bold; }
+
+  /* 提交 */
+  .submit-btn {
+    display: block; width: 100%;
+    background: linear-gradient(135deg, #ffd54d, #ffb300);
+    color: #3a2b00; border: none; border-radius: 999px;
+    font-size: 20px; font-weight: bold; padding: 16px;
+    cursor: pointer; margin: 24px 0 10px;
+    box-shadow: 0 6px 20px rgba(255,179,0,0.4);
+    transition: transform .1s;
+    font-family: inherit;
+  }
+  .submit-btn:hover { transform: translateY(-2px); }
+  .submit-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .hint-sub { text-align: center; color: #8aa; font-size: 13px; }
+
+  /* 结果页 */
+  .result {
+    display: none;
+    text-align: center;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 34px 22px;
+  }
+  .result .big-icon { font-size: 70px; }
+  .result .score-num { font-size: 54px; font-weight: bold; color: #ffd54d; margin: 8px 0 4px; }
+  .result .score-total { color: #9aa; }
+  .result .level-tag {
+    display: inline-block; margin: 14px 0;
+    font-size: 22px; font-weight: bold; color: #333;
+    background: linear-gradient(135deg, #ffd54d, #ffb300);
+    padding: 8px 24px; border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(255,179,0,0.4);
+  }
+  .result .desc { color: #cfd8dc; font-size: 15px; line-height: 1.8; margin: 10px 0 20px; }
+
+  /* 安全口诀 */
+  .tips {
+    background: rgba(255,82,82,0.12);
+    border: 1px solid rgba(255,82,82,0.35);
+    border-radius: 16px; padding: 18px;
+    text-align: left; margin-top: 20px;
+  }
+  .tips h3 { color: #ff8a80; margin-bottom: 10px; font-size: 16px; }
+  .tips li { list-style: none; font-size: 14.5px; line-height: 2; color: #ffcdd2; }
+  .tips li::before { content: "⚠️ "; }
+
+  .btn-again {
+    margin-top: 16px;
+    background: transparent; color: #7fd8c4;
+    border: 1px solid #7fd8c4; border-radius: 999px;
+    padding: 10px 26px; font-size: 15px; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-again:hover { background: rgba(127,216,196,0.15); }
+
+  .footer { text-align: center; color: #557; font-size: 12px; margin-top: 24px; }
+  .loading { display: none; text-align: center; padding: 30px; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1><span class="lock">🔐</span> 网络安全认知大闯关 <span class="lock">🔐</span></h1>
+    <div class="sub">研究性学习 · 全班版 | 答完立刻出分，测测你是"赛博保安"还是"待宰的ATM"</div>
+    <div class="mascot">🦸‍♂️ 🐑 🏧 🛡️</div>
+    <div class="notice">🎯 共10题 · 每题10分 · 满分100</div>
+  </div>
+
+  <div id="quizArea"></div>
+
+  <button class="submit-btn" id="submitBtn" onclick="submit()">🏁 交卷！看我什么段位</button>
+  <div class="hint-sub">静态演示版 · 答完自评 · 不收集数据</div>
+
+  <div class="loading" id="loading">提交中……稍等片刻 ⏳</div>
+
+  <div class="result" id="result">
+    <div class="big-icon" id="rIcon"></div>
+    <div class="score-num" id="rScore"></div>
+    <div class="score-total" id="rTotal"></div>
+    <div><span class="level-tag" id="rLevel"></span></div>
+    <div class="desc" id="rDesc"></div>
+    <div class="tips">
+      <h3>📌 网安六字真言 · 抄十遍</h3>
+      <ul>
+        <li>不要点开陌生人链接！</li>
+        <li>验证码谁要都不给！</li>
+        <li>转账前先电话/视频确认！</li>
+        <li>免费WiFi不碰密码支付！</li>
+        <li>刷单兼职全是骗局！</li>
+        <li>隐私信息别乱晒！</li>
+      </ul>
+    </div>
+    <button class="btn-again" onclick="location.reload()">🔄 再答一次（或换人答）</button>
+  </div>
+
+  <div class="footer">🌾 网络安全研究性学习小组 · 感谢参与</div>
+</div>
+
+<script>
+// 题目数据由后端注入
+const QUESTIONS = [{"q":"1. 游戏群里陌生人发来链接：\"点一下免费领传说皮肤！\"你咋办？","options":[{"t":"A. 点！白嫖不点是傻子","score":0},{"t":"B. 复制到浏览器里先看看","score":0},{"t":"C. 不点，顺手举报+拉黑，深藏功与名","score":10},{"t":"D. 转发给室友，让他先试毒","score":0}]},{"q":"2. 设置密码时，下面哪种操作最靠谱？","options":[{"t":"A. 123456，简单好记，我骄傲","score":0},{"t":"B. 生日+手机号，谁也猜不到（才怪）","score":0},{"t":"C. 每个账号不同密码：大小写+数字+符号，写在小本本上","score":10},{"t":"D. 全网一个密码，方便，懒得记","score":0}]},{"q":"3. \"班主任\"在QQ上私聊你：学校要收资料费，扫码转过来，要快！你？","options":[{"t":"A. 马上转！老师的话能有假？","score":0},{"t":"B. 先打个电话/当面找老师确认再说","score":10},{"t":"C. 先转一半，看看情况","score":0},{"t":"D. 顺手转发到班级群，让大家都转","score":0}]},{"q":"4. 商场里有个\"免费WiFi：不限速\"，你连不连？","options":[{"t":"A. 连！不蹭白不蹭","score":0},{"t":"B. 连上立刻登录网银查余额","score":0},{"t":"C. 不连，或者连了也不碰密码/支付这些敏感操作","score":10},{"t":"D. 连上先刷个剧，应该没事吧","score":0}]},{"q":"5. 好朋友QQ发消息：\"我住院了急用钱，先借我500！\"你？","options":[{"t":"A. 直接转！朋友有难必须帮","score":0},{"t":"B. 视频+电话双重确认，确认是本人再帮","score":10},{"t":"C. 让他发条语音听听","score":5},{"t":"D. 先转200，试探一下","score":0}]},{"q":"6. 接到电话：\"我是客服，您的快递丢了要退款，把验证码报给我。\"你？","options":[{"t":"A. 报！耽误我退款你负责？","score":0},{"t":"B. 挂断。验证码就是钱，谁要都不给","score":10},{"t":"C. 只报后四位，应该没事吧","score":0},{"t":"D. 让他先转我100押金","score":5}]},{"q":"7. 想玩个游戏，官网要钱，论坛有\"破解版+外挂\"，你？","options":[{"t":"A. 下！免费的香","score":0},{"t":"B. 官网没有，就去各种小网站找","score":0},{"t":"C. 不下，只走官方渠道，安全第一","score":10},{"t":"D. 让同学下了，U盘拷给我","score":0}]},{"q":"8. 半夜发现银行卡里的钱被转走了，第一步该干嘛？","options":[{"t":"A. 先发个朋友圈求安慰","score":0},{"t":"B. 先骂骗子三百回合解气","score":0},{"t":"C. 立刻联系银行/平台冻结账户，然后报警","score":10},{"t":"D. 睡一觉，明天再说","score":0}]},{"q":"9. 刷到广告：\"点赞刷单，日入500，在家躺赚！\"你？","options":[{"t":"A. 先试一单小的，赚了再加大","score":0},{"t":"B. 拉上室友一起发财","score":0},{"t":"C. 一眼假！刷单返利全是诈骗，举报走起","score":10},{"t":"D. 先交88元押金解锁任务","score":0}]},{"q":"10. 以下哪条朋友圈晒图姿势最安全？","options":[{"t":"A. 学生证+身份证号，高清无码","score":0},{"t":"B. 机票照片，二维码都不遮","score":0},{"t":"C. 定位精确到自家小区几栋几单元","score":0},{"t":"D. 只发个表情包，啥个人信息都没有","score":10}]}];
+
+function getLevel(score) {
+  if (score >= 90) return { name: "赛博保安队长", desc: "你怕不是潜伏在同学里的网安课代表！骗子见了你都得绕道走，国家网络安全靠你了！", icon: "🛡️" };
+  if (score >= 70) return { name: "谨慎小机灵", desc: "有点东西！大部分坑你都躲过去了，就是偶尔还会在危险边缘试探，再补补课你就是下一个队长！", icon: "🐒" };
+  if (score >= 50) return { name: "迷糊小羔羊", desc: "你离被薅就差一步了！骗子最喜欢你这种单纯的小可爱，建议把这份问卷再做三遍。", icon: "🐑" };
+  return { name: "待宰的ATM", desc: "危险！危险！危险！你现在的状态，骗子看了直呼"过年了"。赶紧把下面的安全口诀抄十遍！！！", icon: "🏧" };
+}
+
+let answers = new Array(QUESTIONS.length).fill(null);
+const quizArea = document.getElementById('quizArea');
+
+function render() {
+  quizArea.innerHTML = '';
+  QUESTIONS.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const q = document.createElement('div');
+    q.className = 'q';
+    q.innerHTML = '<span class="num">Q' + (i + 1) + '.</span>' + item.q;
+    card.appendChild(q);
+    item.options.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.innerHTML = '<span class="tag">' + opt.t.charAt(0) + '</span>' + opt.t.slice(2);
+      btn.onclick = function () {
+        answers[i] = oi;
+        card.querySelectorAll('.opt').forEach(b => b.classList.remove('sel'));
+        btn.classList.add('sel');
+        checkAll();
+      };
+      card.appendChild(btn);
+    });
+    quizArea.appendChild(card);
+  });
+}
+
+function checkAll() {
+  const done = answers.every(a => a !== null);
+  document.getElementById('submitBtn').disabled = !done;
+  document.getElementById('submitBtn').textContent = done ? '🏁 交卷！看我什么段位' : '还差 ' + answers.filter(a => a === null).length + ' 题没答';
+}
+
+function submit() {
+  if (answers.some(a => a === null)) { alert('还有题没答完呢，别急着交卷 😏'); return; }
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('submitBtn').disabled = true;
+
+  // 纯前端算分（静态版）
+  let score = 0;
+  answers.forEach((a, i) => { score += QUESTIONS[i].options[a].score; });
+  const level = getLevel(score);
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('rIcon').textContent = level.icon;
+  document.getElementById('rScore').textContent = score;
+  document.getElementById('rTotal').textContent = '/100 分';
+  document.getElementById('rLevel').textContent = '【' + level.name + '】';
+  document.getElementById('rDesc').textContent = level.desc;
+  document.getElementById('quizArea').style.display = 'none';
+  document.querySelector('.submit-btn').style.display = 'none';
+  document.querySelector('.hint-sub').style.display = 'none';
+  document.querySelector('.hero .notice').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+checkAll();
+</script>
+</body>
+</html>
